@@ -1,6 +1,6 @@
 <script setup>
 import { ref, onMounted } from 'vue'
-import { getMovies } from '@/Services/Movie'
+import { getMovies } from '@/services/Movie'
 
 const movies = ref([])
 const loading = ref(true)
