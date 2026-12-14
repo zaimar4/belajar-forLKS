@@ -26,6 +26,8 @@ class MovieRequest extends FormRequest
 
         return [
             'title'        => [...$rule, 'string', 'max:255'],
+            'thumbnail'    => ['nullable', 'string', 'max:2048'],
+            'synopsis'     => ['nullable', 'string'],
             'director'     => [...$rule, 'string', 'max:255'],
             'casts'        => [...$rule, 'array', 'min:1'],
             'casts.*'      => ['required', 'string', 'max:255'],

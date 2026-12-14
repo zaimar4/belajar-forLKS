@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Route;
 Route::post('/Register',[AuthenticationController::class,'Register']);
 Route::post('/Login',[AuthenticationController::class,'Login']);
 Route::get('/Movies',[MovieController::class,'index']);
+Route::get('/movies/{movie}',[MovieController::class,'show']);
 Route::get('/rooms',[RoomController::class,'index']);
 Route::get('/schedules',[ScheduleController::class,'index']);
 Route::get('schedules/{schedule}/seats',[ScheduleController::class,'ScheduleSeats']);
@@ -21,7 +22,7 @@ Route::middleware('auth:sanctum')->group(function(){
     Route::patch('/bookings/{booking}/complete',[BookingController::class,'complete']);
 
    Route::middleware('role:admin')->group(function(){
-    Route::apiResource('movies',MovieController::class)->except('index');
+    Route::apiResource('movies',MovieController::class)->except(['index', 'show']);
     Route::apiResource('rooms',RoomController::class)->except('index');
     Route::apiResource('seats',SeatController::class)->except(['store','delete','show']);
     Route::apiResource('schedules',ScheduleController::class)->except('index');

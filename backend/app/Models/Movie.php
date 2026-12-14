@@ -10,6 +10,8 @@ class Movie extends Model
 {
     protected $fillable = [
         'title',
+        'thumbnail',
+        'synopsis',
         'director',
         'casts',
         'release_date',

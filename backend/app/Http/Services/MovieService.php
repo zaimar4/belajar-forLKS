@@ -21,16 +21,22 @@ class MovieService {
         }
     
     public function CreateMovie(array $data) : Movie{
+        $payload = [
+            'title'        => $data['title'],
+            'synopsis'     => $data['synopsis'] ?? null,
+            'director'     => $data['director'],
+            'casts'        => $data['casts'] ?? null,
+            'release_date' => $data['release_date'],
+            'budget'       => $data['budget'],
+            'revenue'      => $data['revenue'],
+            'ratings'      => $data['ratings'] ?? null,
+        ];
 
-    return Movie::create([
-        'title'        => $data['title'],
-        'director'     => $data['director'],
-        'casts'        => $data['casts'] ?? null,
-        'release_date' => $data['release_date'],
-        'budget'       => $data['budget'],
-        'revenue'      => $data['revenue'],
-        'ratings'      => $data['ratings'] ?? null,
-    ]);
+        if (isset($data['thumbnail'])) {
+            $payload['thumbnail'] = $data['thumbnail'];
+        }
+
+        return Movie::create($payload);
     }
 
     public function updateMovie(Movie $movie, array $data) : Movie{
