@@ -32,9 +32,15 @@ class Room extends Model
             ]);
         });
     }
-    #[Override]
-    public function getRouteKeyName()
-    {
-        return 'slug';
+ #[Override]
+public function resolveRouteBinding($value, $field = null)
+{
+    if ($field) {
+        return parent::resolveRouteBinding($value, $field);
     }
+
+    return $this->where('id', $value)
+        ->orWhere('slug', $value)
+        ->firstOrFail();
+}
 }

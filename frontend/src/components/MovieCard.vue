@@ -1,6 +1,7 @@
 <script setup>
 import { onMounted } from 'vue';
 import { movieStore } from '@/stores/MovieStore';
+import Pagination from '@/components/Pagination.vue';
 
 onMounted(() => {
      movieStore.fetchMovies()
@@ -40,6 +41,12 @@ function formatDate(dateString) {
             </div>
 
         </RouterLink>
+        <Pagination
+            v-if="!movieStore.loading && !movieStore.error"
+            :current-page="movieStore.currentPage"
+            :last-page="movieStore.lastPage"
+            @change-page="(page) => movieStore.fetchMovies({ page })"
+        />
     </div>
 </template>
 

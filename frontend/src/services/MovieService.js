@@ -8,3 +8,20 @@ export async function getMovies(page = 1, search = '', perPage = 10){
 export async function showMovie(slug) {
     return await requestAPi(`movies/${slug}`)
 }
+export async function  createMovie(Payload) {
+    return await requestAPi('movies',{
+        method : 'POST',
+        body : JSON.stringify(Payload),
+    })
+}
+export async function deleteMovies(slug) {
+    return await requestAPi(`movies/${slug}`, {
+        method: 'DELETE',
+    })
+}
+export async function updateMovie(slug, Payload) {
+    return await requestAPi(`movies/${slug}`,{
+        method : 'PATCH',
+        body : JSON.stringify(Payload)
+    })
+}

@@ -1,18 +1,14 @@
 <script setup>
-import Navbar from './components/Navbar.vue';
+import { useRoute } from 'vue-router'
+import Navbar from './components/Navbar.vue'
 
-</script>
-
-<script setup>
+const route = useRoute()
 </script>
 
 <template>
-<Navbar ></Navbar>
-<router-view></router-view>
+  <Navbar v-if="!route.meta.hideNavbar" />
+  <RouterView />
 </template>
 
 <style scoped>
-
-  
-
 </style>

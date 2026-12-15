@@ -28,7 +28,7 @@ class RoomService
             $room =  Room::create([
             'name'     => $data['name'],
             'capacity' => $data['capacity'],
-            'status'   => $data['status'],
+            'status'   => $data['status'] ?? 'available',
         ]);
         $now = now();
         $seats = [];

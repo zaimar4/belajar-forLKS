@@ -23,6 +23,9 @@ function handleLogout() {
 
       <template v-else>
         <span>Halo, {{ authStore.user?.name ?? 'User' }}</span>
+        <RouterLink :to="authStore.user?.role === 'admin' ? '/admin' : '/'">
+          {{ authStore.user?.role === 'admin' ? 'Admin Dashboard' : 'Dashboard' }}
+        </RouterLink>
         <button type="button" @click="handleLogout">Logout</button>
       </template>
     </div>

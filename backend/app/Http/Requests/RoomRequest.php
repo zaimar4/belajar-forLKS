@@ -27,7 +27,7 @@ class RoomRequest extends FormRequest
         return [
             'name'     => [...$rule, 'string', 'max:255'],
             'capacity' => [...$rule, 'integer', 'min:1', 'max:65535'],
-            'status'   => [...$rule, 'in:available,maintenance,closed'],
+            'status'   => ['nullable', 'in:available,maintenance,closed'],
         ];
     }
 }

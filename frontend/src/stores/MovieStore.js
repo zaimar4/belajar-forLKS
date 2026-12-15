@@ -1,5 +1,5 @@
 import { reactive } from 'vue'
-import { getMovies, showMovie } from '@/services/MovieService'
+import { getMovies, showMovie, createMovie, deleteMovies, updateMovie } from '@/services/MovieService'
 
 export const movieStore = reactive({
   movies: [],
@@ -39,5 +39,49 @@ export const movieStore = reactive({
       this.loading = false
     }
   },
-  async fetchCreateMovie = (param)
+  async fetchCreateMovei(payload){
+    this.loading = true
+    this.error = null
+    try{
+      const request = await createMovie(payload) 
+      if(request.data){
+        this.movies.unshift(request.data)
+      }
+      return request
+    }catch(err){
+      this.error = err.message || 'Gagal Create Movie'
+    }finally{
+      this.loading =false
+    }
+    },
+    async fetchDeleteMovie(slug){
+      this.loading = true 
+      this.error = null 
+      try{
+        await deleteMovies(slug)
+        this.movies = this.movies.filter((movie) => movie.slug !== slug)
+      }catch(err){
+        this.error = err.message || 'Gagal Menghapus Movie'
+      }finally{
+        this.loading = false
+      }
+    },
+    async fetchUpdateMovie(slug, payload){
+      this.loading = true
+      this.error = null
+      try{
+        const res = await updateMovie(slug, payload)
+        const updated = res.movie ?? res.data ?? res
+        const index = this.movies.findIndex((m) => m.slug === slug)
+        if (index !== -1) {
+          this.movies[index] = updated
+        }
+        return res
+      }catch(err){
+        this.error = err.message || 'Gagal Mengupdate Movie'
+        throw err
+      }finally{
+        this.loading = false
+      }
+    }
 })
