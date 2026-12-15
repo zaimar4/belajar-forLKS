@@ -1,10 +1,9 @@
 <script setup>
 import { useRouter } from 'vue-router';
-import { useAuthStore } from '@/stores/AuthStrore';
+import { authStore } from '@/stores/AuthStrore';
 import { ref } from 'vue';
 
 const router = useRouter()
-const authStore = useAuthStore()
 const email = ref('')
 const password = ref('')
 
@@ -25,7 +24,7 @@ async function handleLogin() {
         <button type="submit" :disabled="authStore.loading">
             {{ authStore.loading ? 'Loading...' : 'Login' }}
         </button>
-        <p v-if="authStore.error">{{ formstDate(movie.release_date) }}</p>
+        <p v-if="authStore.error">{{ authStore.error }}</p>
     </form>
 </template>
 

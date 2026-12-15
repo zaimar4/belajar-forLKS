@@ -1,8 +1,6 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
-import { useMovieStore } from '@/stores/MovieStore'
-
-const movieStore = useMovieStore()
+import { movieStore } from '@/stores/MovieStore'
 const currentIndex = ref(0)
 let timer = null
 

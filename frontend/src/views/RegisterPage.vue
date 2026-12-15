@@ -1,8 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { useAuthStore } from '@/stores/AuthStrore'
-
-const authStore = useAuthStore()
+import { authStore } from '@/stores/AuthStrore'
 const name = ref('')
 const email = ref('')
 const password = ref('')

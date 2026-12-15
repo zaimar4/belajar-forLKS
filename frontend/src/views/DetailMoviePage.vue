@@ -1,12 +1,9 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { onMounted } from 'vue'
 import { useRoute } from 'vue-router'
-import { showMovie } from '@/services/MovieService'
+import { movieStore } from '@/stores/MovieStore'
 
 const route = useRoute()
-const movie = ref(null)
-const loading = ref(true)
-const error = ref(null)
 
 function formatDate(dateString) {
   if (!dateString) return '-'
@@ -17,15 +14,8 @@ function formatDate(dateString) {
   })
 }
 
-onMounted(async () => {
-  try {
-    const res = await showMovie(route.params.slug)
-    movie.value = res.movie ?? res.data ?? res
-  } catch (err) {
-    error.value = err.message || 'Gagal memuat detail film'
-  } finally {
-    loading.value = false
-  }
+onMounted(() => {
+  movieStore.fetchMovieDetail(route.params.slug)
 })
 </script>
 
@@ -33,18 +23,18 @@ onMounted(async () => {
   <div class="detail-container">
     <RouterLink to="/" class="back-btn">← Kembali</RouterLink>
 
-    <p v-if="loading">Loading...</p>
-    <p v-else-if="error">{{ error }}</p>
+    <p v-if="movieStore.loading">Loading...</p>
+    <p v-else-if="movieStore.error">{{ movieStore.error }}</p>
 
-    <div v-else-if="movie" class="detail-card">
-      <img :src="movie.thumbnail" :alt="movie.title" class="poster" />
+    <div v-else-if="movieStore.selectedMovie" class="detail-card">
+      <img :src="movieStore.selectedMovie.thumbnail" :alt="movieStore.selectedMovie.title" class="poster" />
       <div class="info">
-        <h1>{{ movie.title }}</h1>
-        <p class="rating">★ {{ movie.ratings }} / 10</p>
-        <p><strong>Tanggal Rilis:</strong> {{ formatDate(movie.release_date) }}</p>
-        <p><strong>Sutradara:</strong> {{ movie.director }}</p>
-        <p><strong>Pemeran:</strong> {{ movie.casts?.join(', ') || '-' }}</p>
-        <p class="synopsis">{{ movie.synopsis }}</p>
+        <h1>{{ movieStore.selectedMovie.title }}</h1>
+        <p class="rating">★ {{ movieStore.selectedMovie.ratings }} / 10</p>
+        <p><strong>Tanggal Rilis:</strong> {{ formatDate(movieStore.selectedMovie.release_date) }}</p>
+        <p><strong>Sutradara:</strong> {{ movieStore.selectedMovie.director }}</p>
+        <p><strong>Pemeran:</strong> {{ movieStore.selectedMovie.casts?.join(', ') || '-' }}</p>
+        <p class="synopsis">{{ movieStore.selectedMovie.synopsis }}</p>
       </div>
     </div>
   </div>

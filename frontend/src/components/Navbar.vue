@@ -1,9 +1,8 @@
 <script setup>
 import { useRouter } from 'vue-router'
-import { useAuthStore } from '@/stores/AuthStrore'
+import { authStore } from '@/stores/AuthStrore'
 
 const router = useRouter()
-const authStore = useAuthStore()
 
 function handleLogout() {
   authStore.logout()

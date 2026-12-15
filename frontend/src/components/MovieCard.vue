@@ -1,8 +1,6 @@
 <script setup>
 import { onMounted } from 'vue';
-import { useMovieStore } from '@/stores/MovieStore';
-
-const movieStore = useMovieStore()
+import { movieStore } from '@/stores/MovieStore';
 
 onMounted(() => {
      movieStore.fetchMovies()
