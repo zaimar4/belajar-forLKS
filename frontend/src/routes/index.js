@@ -13,12 +13,15 @@ import RoomsPage from '@/views/admin/rooms/RoomsPage.vue'
 import CreateRoom from '@/views/admin/rooms/CreateRoom.vue'
 import EditRoom from '@/views/admin/rooms/EditRoom.vue'
 import DetailRoomPage from '@/views/admin/rooms/DetailRoomPage.vue'
+import SchedulesPage from '@/views/admin/movies/schedules/SchedulesPage.vue'
+import MoviesPage from '@/views/guest/movies/MoviesPage.vue'
 
 const routes = [
   // Guest / Publik (tanpa login)
   { path: '/', name: 'home', component: HomePage },
   { path: '/login', name: 'login', component: LoginPage },
   { path: '/register', name: 'register', component: RegisterPage },
+  {path : '/movies',name : 'movies',component:MoviesPage},
   { path: '/movies/:slug', name: 'movie-detail', component: DetailMoviePage },
 
   // Admin
@@ -35,6 +38,8 @@ const routes = [
       { path: 'rooms/create', name: 'admin-create-room', component: CreateRoom },
       { path: 'rooms/:slug/edit', name: 'admin-edit-room', component: EditRoom },
       { path: 'rooms/:slug', name: 'admin-room-detail', component: DetailRoomPage },
+      { path: 'schedules', name: 'admin-schedules', component: SchedulesPage },
+      {path:'rooms/delete',name:'admin-delete-room,c'}
     ],
   },
 ]

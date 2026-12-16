@@ -2,10 +2,12 @@
 
 namespace App\Http\Services;
 
+use App\Models\Booking_Seat;
 use App\Models\Room;
 use App\Models\Seat;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class RoomService
 {
@@ -55,9 +57,42 @@ class RoomService
 
     public function updateRoom(Room $room, array $data): Room
     {
-        $room->update($data);
+        return DB::transaction(function () use ($room, $data) {
+            $oldCapacity = $room->capacity;
+            $room->update($data);
+            $newCapacity = $room->capacity;
 
-        return $room->fresh();
+            if ($newCapacity > $oldCapacity) {
+                $now = now();
+                $seats = [];
+                for ($i = $oldCapacity + 1; $i <= $newCapacity; $i++) {
+                    $seats[] = [
+                        'room_id'     => $room->id,
+                        'seat_number' => 'S' . $i,
+                        'created_at'  => $now,
+                        'updated_at'  => $now,
+                    ];
+                }
+                Seat::insert($seats);
+            } elseif ($newCapacity < $oldCapacity) {
+                $diff = $oldCapacity - $newCapacity;
+                $seatIds = Seat::where('room_id', $room->id)
+                    ->orderByDesc('id')
+                    ->take($diff)
+                    ->pluck('id');
+
+                $hasBooking = Booking_Seat::whereIn('seat_id', $seatIds)->exists();
+                if ($hasBooking) {
+                    throw ValidationException::withMessages([
+                        'capacity' => ['Tidak bisa mengurangi kapasitas karena kursi terakhir sudah memiliki riwayat booking.'],
+                    ]);
+                }
+
+                Seat::whereIn('id', $seatIds)->delete();
+            }
+
+            return $room->fresh();
+        });
     }
 
     public function deleteRoom(Room $room): bool

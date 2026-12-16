@@ -12,7 +12,10 @@ function handleLogout() {
 
 <template>
   <nav class="navbar">
-    <RouterLink to="/" class="brand">MovieApp</RouterLink>
+    <div class="menu">
+      <RouterLink to="/" class="brand">MovieApp</RouterLink>
+      <RouterLink to="/movies">Movies</RouterLink>
+    </div>
 
     <div class="links">
 
@@ -43,6 +46,7 @@ function handleLogout() {
   top: 0;
   left:0;
   width: 100%;
+  box-sizing: border-box;
   z-index: 50;
   background-color: #e5e7eb;
 }
@@ -50,5 +54,10 @@ function handleLogout() {
   display: flex;
   gap: 16px;
   align-items: center;
+}
+.menu{
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }
 </style>

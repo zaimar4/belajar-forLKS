@@ -1,5 +1,5 @@
 import { reactive } from "vue";
-import { createRoom, detailRoom, getRooms, updateRoom } from "@/services/RoomService";
+import { createRoom, deleteROom, detailRoom, getRooms, updateRoom } from "@/services/RoomService";
 
 export const RoomStore = reactive({
     rooms : [],
@@ -65,6 +65,18 @@ async fetchUpdateRoom(slug, payload){
     }catch(err){
         this.error = err.message || 'Gagal mengupdate room'
         throw err
+    }finally{
+        this.loading = false
+    }
+},
+async fetchDeleteRoom(slug){
+    this.loading = true
+    this.error = null
+    try{
+        await deleteROom(slug)
+        this.rooms = this.rooms.filter((room) => room.slug !== slug)
+    }catch(err){
+        this.error = err.message || 'Gagal Menghapus Room'
     }finally{
         this.loading = false
     }

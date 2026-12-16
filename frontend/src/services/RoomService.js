@@ -20,3 +20,8 @@ export async function createRoom(Payload) {
         body : JSON.stringify(Payload)
     })
 }
+export async function deleteROom(slug) {
+    return await requestAPi(`rooms/${slug}`, {
+        method: 'DELETE',
+    })
+}

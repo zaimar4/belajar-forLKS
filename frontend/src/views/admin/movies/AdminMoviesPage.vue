@@ -2,6 +2,7 @@
 import { onMounted } from 'vue'
 import { movieStore } from '@/stores/MovieStore'
 import Pagination from '@/components/Pagination.vue'
+import LinkButton from '@/components/LinkButton.vue'
 
 onMounted(() => {
   movieStore.fetchMovies()
@@ -26,7 +27,7 @@ async function handleDelete(slug) {
   <div class="page">
     <div class="header">
       <h1>Daftar Movies</h1>
-      <RouterLink to="/admin/movies/create" class="btn-create">+ Create Movie</RouterLink>
+      <LinkButton to="/admin/movies/create" color="#16a34a" label="+ Create Movie" />
     </div>
 
     <p v-if="movieStore.loading">Loading...</p>

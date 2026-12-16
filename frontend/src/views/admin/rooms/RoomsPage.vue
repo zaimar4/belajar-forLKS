@@ -2,10 +2,15 @@
 import { onMounted } from 'vue'
 import { RoomStore } from '@/stores/RoomStore'
 import Pagination from '@/components/Pagination.vue'
+import LinkButton from '@/components/LinkButton.vue'
 
 onMounted(() => {
   RoomStore.fetchRooms()
 })
+async function handleDelete(slug) {
+  if (!confirm('Yakin?, Aksi ini tidak bisa di batalkan')) return
+  await RoomStore.fetchDeleteRoom(slug)
+}
 function statusClass(status) {
   switch (status?.toLowerCase()) {
     case 'available':
@@ -22,7 +27,11 @@ function statusClass(status) {
 
 <template>
   <div class="page">
-    <h1>Daftar Rooms</h1>
+    <div class="head" >
+      <h1>Daftar Rooms</h1>
+      <LinkButton to="/admin/rooms/create" color="#16a34a" label="+ Create Room" />
+    </div>
+
 
     <p v-if="RoomStore.loading">Loading...</p>
     <p v-else-if="RoomStore.error" class="error">{{ RoomStore.error }}</p>
@@ -57,6 +66,7 @@ function statusClass(status) {
               <RouterLink :to="`/admin/rooms/${room.slug ?? room.id}/edit`" class="btn-edit">
                 Edit
               </RouterLink>
+              <button @click="handleDelete(room.slug)" type="button" class="btn-delete">Delete</button>
             </td>
           </tr>
         </tbody>
@@ -76,9 +86,15 @@ function statusClass(status) {
 .page {
   color: #111827;
 }
+.head{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
 
 h1 {
-  margin: 0 0 20px;
+  margin: 0;
   font-size: 24px;
 }
 
@@ -127,6 +143,12 @@ th {
   color: #d97706;
   text-decoration: none;
   font-weight: 600;
+}
+.btn-delete{
+  border: none;
+  padding: 10px;
+  color: red;
+  background-color: white;
 }
 .badge {
   padding: 4px 10px;

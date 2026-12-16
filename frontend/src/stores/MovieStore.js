@@ -8,13 +8,15 @@ export const movieStore = reactive({
   error: null,
   currentPage: 1,
   lastPage: 1,
+  search: '',
 
-  async fetchMovies({ page = 1, search = '', perPage = 10 } = {}) {
+  async fetchMovies({ page = 1, search = this.search, perPage = 10 } = {}) {
     this.loading = true
     this.error = null
+    this.search = search
 
     try {
-      const request = await getMovies(page, search, perPage)
+      const request = await getMovies(page, this.search, perPage)
       this.movies = request.data
       this.currentPage = request.meta?.current_page ?? 1
       this.lastPage = request.meta?.last_page ?? 1
