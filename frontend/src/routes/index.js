@@ -8,6 +8,7 @@ import CreateMoviePage from '@/views/Movies/CreateMoviePage.vue'
 import EditMoviePage from '@/views/Movies/EditMoviePage.vue'
 import RoomsPage from '@/views/Rooms/RoomsPage.vue'
 import CreateRoom from '@/views/Rooms/CreateRoom.vue'
+import EditRoom from '@/views/Rooms/EditRoom.vue'
 import DetailRoomPage from '@/views/Rooms/DetailRoomPage.vue'
 import AdminLayout from '@/views/Admin/AdminLayout.vue'
 import AdminDashboardPage from '@/views/Admin/AdminDashboardPage.vue'
@@ -29,6 +30,7 @@ const routes = [
       { path: 'movies/:slug/edit', name: 'admin-edit-movie', component: EditMoviePage },
       { path: 'rooms', name: 'admin-rooms', component: RoomsPage },
       { path: 'rooms/create', name: 'admin-create-room', component: CreateRoom },
+      { path: 'rooms/:slug/edit', name: 'admin-edit-room', component: EditRoom },
       { path: 'rooms/:slug', name: 'admin-room-detail', component: DetailRoomPage },
     ],
   },

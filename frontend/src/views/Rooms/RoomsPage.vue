@@ -50,9 +50,12 @@ function statusClass(status) {
                 {{ room.status }}
             </span>
             </td>
-            <td>
+            <td class="actions">
               <RouterLink :to="`/admin/rooms/${room.slug ?? room.id}`" class="btn-detail">
                 Detail
+              </RouterLink>
+              <RouterLink :to="`/admin/rooms/${room.slug ?? room.id}/edit`" class="btn-edit">
+                Edit
               </RouterLink>
             </td>
           </tr>
@@ -110,6 +113,18 @@ th {
 
 .btn-detail {
   color: #2563eb;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-edit {
+  color: #d97706;
   text-decoration: none;
   font-weight: 600;
 }

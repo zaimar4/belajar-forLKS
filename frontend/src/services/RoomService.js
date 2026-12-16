@@ -8,6 +8,12 @@ export async function getRooms(page = 1, search = '', perPage = 10){
 export async function detailRoom(slug) {
         return await requestAPi(`rooms/${slug}`)
 }
+export async function updateRoom(slug, payload) {
+    return await requestAPi(`rooms/${slug}`, {
+        method: 'PATCH',
+        body: JSON.stringify(payload),
+    })
+}
 export async function createRoom(Payload) {
     return await requestAPi('rooms',{
         method : 'POST',

@@ -1,5 +1,5 @@
 import { reactive } from "vue";
-import { createRoom, detailRoom, getRooms } from "@/services/RoomService";
+import { createRoom, detailRoom, getRooms, updateRoom } from "@/services/RoomService";
 
 export const RoomStore = reactive({
     rooms : [],
@@ -47,6 +47,24 @@ async fetchCreateRoom(Payload){
         return request
     }catch(err){
         this.error = err.message || "failed to cretae room"
+    }finally{
+        this.loading = false
+    }
+},
+async fetchUpdateRoom(slug, payload){
+    this.loading = true
+    this.error = null
+    try{
+        const res = await updateRoom(slug, payload)
+        const updated = res.room ?? res.data ?? res
+        const index = this.rooms.findIndex((r) => r.slug === slug || r.id === updated.id)
+        if(index !== -1){
+            this.rooms[index] = updated
+        }
+        return res
+    }catch(err){
+        this.error = err.message || 'Gagal mengupdate room'
+        throw err
     }finally{
         this.loading = false
     }
