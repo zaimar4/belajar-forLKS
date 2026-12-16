@@ -1,24 +1,27 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { authStore } from '@/stores/AuthStrore'
-import HomePage from '@/views/HomePage.vue'
-import LoginPage from '@/views/LoginPage.vue'
-import RegisterPage from '@/views/RegisterPage.vue'
-import DetailMoviePage from '@/views/Movies/DetailMoviePage.vue'
-import CreateMoviePage from '@/views/Movies/CreateMoviePage.vue'
-import EditMoviePage from '@/views/Movies/EditMoviePage.vue'
-import RoomsPage from '@/views/Rooms/RoomsPage.vue'
-import CreateRoom from '@/views/Rooms/CreateRoom.vue'
-import EditRoom from '@/views/Rooms/EditRoom.vue'
-import DetailRoomPage from '@/views/Rooms/DetailRoomPage.vue'
-import AdminLayout from '@/views/Admin/AdminLayout.vue'
-import AdminDashboardPage from '@/views/Admin/AdminDashboardPage.vue'
-import AdminMoviesPage from '@/views/Movies/AdminMoviesPage.vue'
+import HomePage from '@/views/guest/HomePage.vue'
+import LoginPage from '@/views/guest/LoginPage.vue'
+import RegisterPage from '@/views/guest/RegisterPage.vue'
+import DetailMoviePage from '@/views/guest/DetailMoviePage.vue'
+import AdminLayout from '@/views/admin/AdminLayout.vue'
+import AdminDashboardPage from '@/views/admin/AdminDashboardPage.vue'
+import AdminMoviesPage from '@/views/admin/movies/AdminMoviesPage.vue'
+import CreateMoviePage from '@/views/admin/movies/CreateMoviePage.vue'
+import EditMoviePage from '@/views/admin/movies/EditMoviePage.vue'
+import RoomsPage from '@/views/admin/rooms/RoomsPage.vue'
+import CreateRoom from '@/views/admin/rooms/CreateRoom.vue'
+import EditRoom from '@/views/admin/rooms/EditRoom.vue'
+import DetailRoomPage from '@/views/admin/rooms/DetailRoomPage.vue'
 
 const routes = [
+  // Guest / Publik (tanpa login)
   { path: '/', name: 'home', component: HomePage },
   { path: '/login', name: 'login', component: LoginPage },
   { path: '/register', name: 'register', component: RegisterPage },
   { path: '/movies/:slug', name: 'movie-detail', component: DetailMoviePage },
+
+  // Admin
   {
     path: '/admin',
     component: AdminLayout,
