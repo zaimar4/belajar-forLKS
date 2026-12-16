@@ -42,7 +42,7 @@ class ScheduleController extends Controller
         $schedule = $this->schedule_service->createSchedule($request->validated());
         return response()->json([
             'message' => 'Schedule Created Successfully',
-            'data' => new Scheduleresource($schedule->load('movie'))
+            'data' => new Scheduleresource($schedule->load(['movie', 'room']))
         ]);
         
     }
@@ -55,7 +55,7 @@ class ScheduleController extends Controller
         $scheduleData = $this->schedule_service->getSchedule($schedule);
         return response()->json([
             'message' => 'Successfulyy get Scedule',
-            'data' => new Scheduleresource($scheduleData->load('movie'))
+            'data' => new Scheduleresource($scheduleData->load(['movie', 'room']))
         ]);
     }
 

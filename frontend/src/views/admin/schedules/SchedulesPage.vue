@@ -1,8 +1,11 @@
 <script setup>
 import { onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 import { ScheduleStore } from '@/stores/ScheduleStore'
 import Pagination from '@/components/Pagination.vue'
 import LinkButton from '@/components/LinkButton.vue'
+
+const router = useRouter()
 
 onMounted(() => {
   ScheduleStore.fetchSchedules()
@@ -68,7 +71,12 @@ function statusClass(status) {
           </tr>
         </thead>
         <tbody>
-          <tr v-for="schedule in ScheduleStore.schedules" :key="schedule.id">
+          <tr
+            v-for="schedule in ScheduleStore.schedules"
+            :key="schedule.id"
+            class="clickable-row"
+            @click="router.push(`/admin/schedules/${schedule.id}`)"
+          >
             <td>{{ schedule.schedule_code }}</td>
             <td>{{ schedule.schedule_name }}</td>
             <td>{{ schedule.movie?.title ?? '-' }}</td>
@@ -152,5 +160,13 @@ th {
 
 .error {
   color: #dc2626;
+}
+
+.clickable-row {
+  cursor: pointer;
+}
+
+.clickable-row:hover {
+  background-color: #f3f4f6;
 }
 </style>

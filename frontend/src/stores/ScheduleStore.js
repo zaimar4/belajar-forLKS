@@ -1,4 +1,4 @@
-import { getSchedule } from "@/services/ScheduleService";
+import { createSchedule, detailSchdule, getSchedule } from "@/services/ScheduleService";
 import { reactive } from "vue";
 
 export const ScheduleStore = reactive({
@@ -23,6 +23,33 @@ export const ScheduleStore = reactive({
         }
         catch(err){
             this.error = err.message || 'FAiled to get schedules'
+        }finally{
+            this.loading = false
+        }
+    },
+    async fetchDetailSchedule(id){
+        this.loading = true
+        this.error = null
+        try{
+            const res = await detailSchdule(id) 
+            this.selectedSchedule = res.schedule ?? res.data ?? res
+        }catch(err){
+            this.error = err.message || 'FAiled to get Schedules'
+        }finally{
+            this.loading = false
+        }
+    },
+    async fetchCreateSchedule(payload){
+        this.loading = true
+        this.error = null
+        try{
+            const res = await createSchedule(payload)
+            if(res.data){
+                this.schedules.unshift(res.data)
+            }
+            return res
+        }catch(err){
+            this.error = err.message || 'Failed to Create Schedule'
         }finally{
             this.loading = false
         }

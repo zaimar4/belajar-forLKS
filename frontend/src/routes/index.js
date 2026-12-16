@@ -13,7 +13,9 @@ import RoomsPage from '@/views/admin/rooms/RoomsPage.vue'
 import CreateRoom from '@/views/admin/rooms/CreateRoom.vue'
 import EditRoom from '@/views/admin/rooms/EditRoom.vue'
 import DetailRoomPage from '@/views/admin/rooms/DetailRoomPage.vue'
-import SchedulesPage from '@/views/admin/movies/schedules/SchedulesPage.vue'
+import SchedulesPage from '@/views/admin/schedules/SchedulesPage.vue'
+import ScheduleCreate from '@/views/admin/schedules/ScheduleCreate.vue'
+import ScheduleDetail from '@/views/admin/schedules/ScheduleDetail.vue'
 import MoviesPage from '@/views/guest/movies/MoviesPage.vue'
 
 const routes = [
@@ -39,6 +41,8 @@ const routes = [
       { path: 'rooms/:slug/edit', name: 'admin-edit-room', component: EditRoom },
       { path: 'rooms/:slug', name: 'admin-room-detail', component: DetailRoomPage },
       { path: 'schedules', name: 'admin-schedules', component: SchedulesPage },
+      { path: 'schedules/create', name: 'admin-create-schedule', component: ScheduleCreate },
+      { path: 'schedules/:id', name: 'admin-schedule-detail', component: ScheduleDetail },
       {path:'rooms/delete',name:'admin-delete-room,c'}
     ],
   },
